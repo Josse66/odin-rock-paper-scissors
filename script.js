@@ -2,6 +2,10 @@
 let humanScore = 0
 let computerScore = 0
 
+//elementos del DOM
+const score = document.querySelector('#score')
+const results = document.querySelector('#results')
+
 //función que nos da un número random en un rango (investigada)
 function getRandomNumber(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min
@@ -21,23 +25,41 @@ function getComputerChoice() {
     return 'scissors'
 }
 
+//función para mandar los mensajes de resultado
+function showMessage(msg) {
+    const result = document.createElement('p')
+    result.textContent = msg
+    results.appendChild(result)
+}
+
+//función que modifica el score
+function updateScore() {
+    score.textContent = `Your score: ${humanScore} | Computer score: ${computerScore}`
+}
+
 //función que genera una ronda
 function playRound(humanChoice, computerChoice) {
+    const humanWinsRound =
+        (humanChoice === 'rock' && computerChoice === 'scissors') ||
+        (humanChoice === 'paper' && computerChoice === 'rock') ||
+        (humanChoice === 'scissors' && computerChoice === 'paper')
+
     if (humanChoice === computerChoice) {
-        console.log(`It's a draw`)
-    } else if ((humanChoice === 'rock' && computerChoice === 'scissors') || (humanChoice === 'paper' && computerChoice === 'rock') || (humanChoice === 'scissors' && computerChoice === 'paper')) {
-        humanScore += 1 
-        console.log(`You win, ${humanChoice} beats ${computerChoice}`)
+        showMessage(`It's a draw`)
+    } else if (humanWinsRound) {
+        humanScore += 1
+        showMessage(`You win, ${humanChoice} beats ${computerChoice}`)
     } else {
-        computerScore += 1 
-        console.log(`You lose, ${computerChoice} beats ${humanChoice}`)
+        computerScore += 1
+        showMessage(`You lose, ${computerChoice} beats ${humanChoice}`)
     }
+    updateScore()
 }
 
 //selección de jugador y activador de ronda
 const choiceButtons = document.querySelectorAll('button')
 choiceButtons.forEach((button) => {
-    button.addEventListener('click', (e) => {
+    button.addEventListener('click', () => {
         const playerChoice = button.id
         const computerChoice = getComputerChoice()
         playRound(playerChoice, computerChoice)
