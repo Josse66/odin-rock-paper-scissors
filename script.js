@@ -5,6 +5,12 @@ let computerScore = 0
 //elementos del DOM
 const score = document.querySelector('#score')
 const results = document.querySelector('#results')
+const winnerMessage = document.querySelector('#winner')
+const choiceButtons = document.querySelectorAll('button')
+
+
+//puntos necesarios para ganar
+const WINNING_SCORE = 5
 
 //función que nos da un número random en un rango (investigada)
 function getRandomNumber(min, max) {
@@ -37,6 +43,24 @@ function updateScore() {
     score.textContent = `Your score: ${humanScore} | Computer score: ${computerScore}`
 }
 
+//función que desactiva los botones
+function disableChoiceButtons() {
+    choiceButtons.forEach((button) => {
+        button.disabled = true
+    })
+}
+
+//verificar si ya existe un ganador
+function checkWinner() {
+    if (humanScore === WINNING_SCORE) {
+        winnerMessage.textContent = `Winner: You won ${humanScore} - ${computerScore}`
+        disableChoiceButtons()
+    } else if (computerScore === WINNING_SCORE) {
+        winnerMessage.textContent = `Winner: Computer won ${humanScore} - ${computerScore}`
+        disableChoiceButtons()
+    }
+}
+
 //función que genera una ronda
 function playRound(humanChoice, computerChoice) {
     const humanWinsRound =
@@ -54,10 +78,10 @@ function playRound(humanChoice, computerChoice) {
         showMessage(`You lose, ${computerChoice} beats ${humanChoice}`)
     }
     updateScore()
+    checkWinner()
 }
 
 //selección de jugador y activador de ronda
-const choiceButtons = document.querySelectorAll('button')
 choiceButtons.forEach((button) => {
     button.addEventListener('click', () => {
         const playerChoice = button.id
